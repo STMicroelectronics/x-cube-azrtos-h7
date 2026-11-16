@@ -640,6 +640,21 @@
         <option>
           <name>AUserIncludes</name>
           <state>$PROJ_DIR$/../Core/Inc</state>
+          <state>$PROJ_DIR$/../AZURE_RTOS/App</state>
+          <state>$PROJ_DIR$/../FileX/App</state>
+          <state>$PROJ_DIR$/../LevelX/App</state>
+          <state>$PROJ_DIR$/../FileX/Target</state>
+          <state>$PROJ_DIR$/../LevelX/Target</state>
+          <state>$PROJ_DIR$/../../../../../../Drivers/STM32H7xx_HAL_Driver/Inc</state>
+          <state>$PROJ_DIR$/../../../../../../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy</state>
+          <state>$PROJ_DIR$/../../../../../../Drivers/CMSIS/Device/ST/STM32H7xx/Include</state>
+          <state>$PROJ_DIR$/../../../../../../Drivers/CMSIS/Include</state>
+          <state>$PROJ_DIR$/../../../../../../Middlewares/ST/filex/common/inc/</state>
+          <state>$PROJ_DIR$/../../../../../../Middlewares/ST/filex/ports/generic/inc/</state>
+          <state>$PROJ_DIR$/../../../../../../Drivers/BSP/Components/mx25lm51245g/</state>
+          <state>$PROJ_DIR$/../../../../../../Middlewares/ST/levelx/common/inc/</state>
+          <state>$PROJ_DIR$/../../../../../../Middlewares/ST/threadx/common/inc/</state>
+          <state>$PROJ_DIR$/../../../../../../Middlewares/ST/threadx/ports/cortex_m7/iar/inc/</state>
         </option>
         <option>
           <name>AExtraOptionsCheckV2</name>
@@ -1162,12 +1177,6 @@
     <group>
       <name>STM32H7xx_HAL_Driver</name>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_tim.c</name>
-      </file>
-      <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_tim_ex.c</name>
-      </file>
-      <file>
         <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_cortex.c</name>
       </file>
       <file>
@@ -1217,6 +1226,12 @@
       </file>
       <file>
         <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_exti.c</name>
+      </file>
+      <file>
+        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_tim.c</name>
+      </file>
+      <file>
+        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_tim_ex.c</name>
       </file>
       <file>
         <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32H7xx_HAL_Driver\Src\stm32h7xx_hal_uart.c</name>

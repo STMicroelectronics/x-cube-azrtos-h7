@@ -21,7 +21,7 @@ The internal flash memory is split as follows:
  - Application area located in [USBD_DFU_APP_DEFAULT_ADD : Device's end address]: Read, Write, and Erase
    access
 
-#### <b>Note 1</b>
+#### <b>Notes</b>
 
 In this application, two operating modes are available:
 
@@ -35,41 +35,12 @@ In this application, two operating modes are available:
  2. Run-time application mode:
     This is the normal run-time activities. A binary which toggles LED_GREEN and LED_RED on the NUCLEO-H723ZG board "NUCLEO-H723ZG_LED_Toggle_@0x08020000" is provided in Binary directory.
 
-#### <b>Note 2</b>
-
-Traditionally, firmware is stored in Hex, S19 or binary files, but these formats do not contain the
-necessary information to perform the upgrade operation, they contain only the actual data of the program
-to be downloaded. However, the DFU operation requires more information, such as the product identifier,
-vendor identifier, firmware version and the alternate setting number (target ID) of the target to be
-used, this information makes the upgrade targeted and more secure. To add this information, DFU file
-format is used. For more details refer to the "DfuSe File Format Specification" document (UM0391).
-
-To generate a DFU image, download "DFUse Demonstration" tool and use DFU File Manager to convert a
-binary image into a DFU image. This tool is for download from www.st.com.
-To download a *.dfu image, use "DfuSe Demo" available within "DFUse Demonstration" install directory.
-
-Please refer to UM0412, DFuSe USB device firmware upgrade STMicroelectronics extension for more details
-on the driver installation and PC host user interface.
-
-After each device reset (unplug the NUCLEO-H723ZG board from PC), plug the NUCLEO-H723ZG board with Key User push-button button pressed to enter the DFU mode.
-
-#### <b>Note 3</b>
-
-In case of composite device, we shall :
-
-  1. Uninstall device composite driver.
-  2. Activate the install of unsigned drivers in windows.
-  3. Updated STtube.inf driver by replacing this line in all sections from
-     %USB\VID_0483&PID_DF11_DeviceDesc%=STTub30.Device, USB\VID_0483 to
-     %USB\VID_0483&PID_DF11_DeviceDesc%=STTub30.Device, USB\VID_0483&PID_DF11&MI_00
-  4. Reinstall driver.
-
 #### <b>Expected success behavior</b>
 
 When plugged to PC host, the STM32H723xx must be properly enumerated as an USB DFU device.
 During the enumeration phase, device provides host with the requested descriptors (device, configuration, string).
 Those descriptors are used by host driver to identify the device capabilities.
-Once the STM32H723xx USB device successfully completed the enumeration phase, open DfuSe you can now download and upload to/from media .
+Once the STM32H723xx USB device successfully completed the enumeration phase, open CubeProgrammer you can now download and upload to/from media .
 
 #### <b>Error behaviors</b>
 
@@ -151,10 +122,6 @@ RTOS, ThreadX, USBXDevice, High speed, USB_OTG, DFU, Firmware upgrade
   - This application has been tested with STMicroelectronics NUCLEO-H723ZG boards revision MB1364-H723ZG-E01
     and can be easily tailored to any other supported device and development board.
   - NUCLEO-H723ZG board Set-up
-    - Install the DFU driver available in "DfuSe Demonstrator" installation directory
-      For Windows 10 and later : Update STM32 DFU device driver manually from Windows Device Manager.
-      The install of required device driver is available under:
-      "Program Files\STMicroelectronics\Software\DfuSe v3.0.6\Bin\Driver\Win10" directory.
     - Connect the NUCLEO-H723ZG board to the PC.
     - Connect the NUCLEO-H723ZG board to the PC through micro A-Male to standard A Male cable connected to the connector.
     - CN13 : to use USB High Speed OTG IP.
@@ -166,14 +133,8 @@ In order to make the program work, you must do the following :
  - Open your preferred toolchain
  - Rebuild all files and load your image into target memory
  - To run the application, proceed as follows:
-   - Install "DfuSe Demonstrator"
-   - Install the DFU driver available in "DfuSe Demonstrator" installation directory
-   - For Windows 10 and later : Update STM32 DFU device driver manually from Windows Device Manager.
-     The install of required device driver is available under:
-     "Program Files\STMicroelectronics\Software\DfuSe v3.0.6\Bin\Driver\Win10" directory.
-   - Open "DfuSe Demo", choose the "STM32H7xx_Nucleo_LED_Toggle@0x08020000.dfu" provided in binary
-     directory, upgrade and verify to check that it is successfully downloaded.
-   - This application allows also to upload a DFU file (either the provided DFU file or by creating a new DFU file).
-     To check that the upload was successfully performed, choose the DFU uploaded file, upgrade and verify.
-   - To run the downloaded application, execute the command "leave the DFU mode" or simply reset the
-     board.
+   - Install “STM32CubeProgrammer”
+   - Open “STM32CubeProgrammer”, choose the “NUCLEO-H723ZG_LED_Toggle_@0x08020000.bin” provided in Binary directory, upgrade
+     and verify to check that it is successfully downloaded.
+   - This application allows also to upload a bin file (either the provided bin file or by creating a new bin file).
+   - The downloaded application will be running just after the download.

@@ -915,21 +915,6 @@
               <FilePath>../../../../../../Middlewares/ST/usbx/common/core/src/ux_utility_mutex_on.c</FilePath>
             </File>
             <File>
-              <FileName>ux_utility_pci_class_scan.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../../../../../../Middlewares/ST/usbx/common/core/src/ux_utility_pci_class_scan.c</FilePath>
-            </File>
-            <File>
-              <FileName>ux_utility_pci_read.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../../../../../../Middlewares/ST/usbx/common/core/src/ux_utility_pci_read.c</FilePath>
-            </File>
-            <File>
-              <FileName>ux_utility_pci_write.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../../../../../../Middlewares/ST/usbx/common/core/src/ux_utility_pci_write.c</FilePath>
-            </File>
-            <File>
               <FileName>ux_utility_physical_address.c</FileName>
               <FileType>1</FileType>
               <FilePath>../../../../../../Middlewares/ST/usbx/common/core/src/ux_utility_physical_address.c</FilePath>

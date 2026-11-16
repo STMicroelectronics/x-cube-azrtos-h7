@@ -24,6 +24,7 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "app_usbx.h"
+#include "main.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -264,7 +265,7 @@ return ret;
 
 /**
   * @brief MX_USBX_Device_Stack_DeInit
-  *        Unitialization of USB Device.
+  *        Uninitialization of USB Device.
   * uninitialize the device stack, unregister of device class stack
   * unregister of the usb device controller
   * @param  None
@@ -308,22 +309,25 @@ UINT MX_USBX_Device_Stack_DeInit(void)
   */
 static VOID app_ux_device_thread_entry(ULONG thread_input)
 {
-  /* USER CODE BEGIN app_ux_device_thread_entry */
-
+  /* USER CODE BEGIN app_ux_device_thread_entry 0*/
   /* USB_OTG_HS init function */
   MX_USB_OTG_HS_PCD_Init();
 
+  /* USER CODE END app_ux_device_thread_entry 0*/
+
+  /* Initialize the Stack Device USB*/
   if (MX_USBX_Device_Stack_Init() != UX_SUCCESS)
   {
-    /* USER CODE BEGIN MAIN_INITIALIZE_STACK_ERROR */
+   /* USER CODE BEGIN MAIN_INITIALIZE_DEVICE_STACK_ERROR */
     Error_Handler();
-    /* USER CODE END MAIN_INITIALIZE_STACK_ERROR */
+   /* USER CODE END MAIN_INITIALIZE_DEVICE_STACK_ERROR */
   }
+  /* USER CODE BEGIN app_ux_device_thread_entry 1*/
 
   /* Start USB device */
   HAL_PCD_Start(&hpcd_USB_OTG_HS);
 
-  /* USER CODE END app_ux_device_thread_entry */
+  /* USER CODE END app_ux_device_thread_entry 1*/
 }
 
 /* USER CODE BEGIN 2 */

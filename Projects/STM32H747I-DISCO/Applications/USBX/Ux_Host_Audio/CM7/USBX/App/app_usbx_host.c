@@ -118,7 +118,7 @@ UINT MX_USBX_Host_Init(VOID *memory_ptr)
     return TX_THREAD_ERROR;
   }
 
-  /* Create the semaphore to synch up */
+  /* Create the synchronization semaphore */
   if (tx_semaphore_create(&data_send_semaphore, "data_send_semaphore", 0) != TX_SUCCESS)
   {
     return TX_SEMAPHORE_ERROR;
@@ -217,7 +217,7 @@ UINT MX_USBX_Host_Stack_DeInit(void)
   */
 static VOID app_ux_host_thread_entry(ULONG thread_input)
 {
-  /* USER CODE BEGIN app_ux_host_thread_entry */
+  /* USER CODE BEGIN app_ux_host_thread_entry 0*/
 
   /* Initialize the LL driver */
   MX_USB_OTG_HS_HCD_Init();
@@ -225,13 +225,16 @@ static VOID app_ux_host_thread_entry(ULONG thread_input)
   /* Drive vbus */
   USBH_DriverVBUS(USB_VBUS_TRUE);
 
+  /* USER CODE END app_ux_host_thread_entry 0*/
+
   /* Initialize the Stack Host USB*/
   if (MX_USBX_Host_Stack_Init() != UX_SUCCESS)
   {
-    /* USER CODE BEGIN MAIN_INITIALIZE_STACK_ERROR */
-    Error_Handler();
-    /* USER CODE END MAIN_INITIALIZE_STACK_ERROR */
+   /* USER CODE BEGIN MAIN_INITIALIZE_HOST_STACK_ERROR */
+   Error_Handler();
+   /* USER CODE END MAIN_INITIALIZE_HOST_STACK_ERROR */
   }
+  /* USER CODE BEGIN app_ux_host_thread_entry 1*/
 
   /* Enable USB Global Interrupt */
   HAL_HCD_Start(&hhcd_USB_OTG_HS);
@@ -244,7 +247,7 @@ static VOID app_ux_host_thread_entry(ULONG thread_input)
   USBH_UsrLog("Starting Audio Application");
   USBH_UsrLog("Connect your Audio Speaker Device");
 
-  /* USER CODE END app_ux_host_thread_entry */
+  /* USER CODE END app_ux_host_thread_entry 1*/
 }
 
 /**
@@ -299,6 +302,9 @@ UINT ux_host_event_callback(ULONG event, UX_HOST_CLASS *current_class, VOID *cur
       {
         /* Clear audio playback instance */
         audio_playback = UX_NULL;
+
+        /* Wake the playback thread if it is waiting for a transfer completion. */
+        tx_semaphore_put(&data_send_semaphore);
 
         file_index = 0U;
 

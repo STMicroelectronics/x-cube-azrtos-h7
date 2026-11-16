@@ -396,7 +396,7 @@ void Success_Handler(void)
   while(1)
   {
     HAL_GPIO_TogglePin(LED_GREEN_GPIO_Port, LED_GREEN_Pin);
-    HAL_Delay(1000);
+    tx_thread_sleep(50);
   }
   /* USER CODE END Success_Handler_Debug */
 }

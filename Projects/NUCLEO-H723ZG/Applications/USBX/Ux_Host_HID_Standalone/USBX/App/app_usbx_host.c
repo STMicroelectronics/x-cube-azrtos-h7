@@ -137,9 +137,9 @@ UINT MX_USBX_Host_Stack_Init(void)
   if (ux_host_stack_class_register(_ux_system_host_class_hid_name,
                                    ux_host_class_hid_entry) != UX_SUCCESS)
   {
-    /* USER CODE BEGIN USBX_HSOT_HID_REGISTER_ERROR */
+    /* USER CODE BEGIN USBX_HOST_HID_REGISTER_ERROR */
     return UX_ERROR;
-    /* USER CODE END USBX_HSOT_HID_REGISTER_ERROR */
+    /* USER CODE END USBX_HOST_HID_REGISTER_ERROR */
   }
 
   /* Initialize the host hid mouse client */
@@ -206,6 +206,7 @@ UINT MX_USBX_Host_Stack_DeInit(void)
   }
 
   /* USER CODE BEGIN MX_USBX_Host_Stack_DeInit_PostTreatment */
+
   /* USER CODE END MX_USBX_Host_Stack_DeInit_PostTreatment */
 
   return ret;

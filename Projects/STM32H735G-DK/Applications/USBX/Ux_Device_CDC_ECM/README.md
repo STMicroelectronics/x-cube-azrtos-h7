@@ -7,7 +7,7 @@ class, the code provides all required features to build a compliant web HTTP Ser
 kernel start, at this stage, the USBX initializes the network layer through USBx class (CDC_ECM) also the FileX and the NetXDuo system are initialized,
 the NX_IP instance and the web HTTP server are created and configured, then the application creates two main threads
 
-  - usbx_app_thread_entry (Prio : 10; PreemptionPrio : 10) used to initialize USB_OTG HAL PCD driver and start the device.
+  - app_ux_device_thread_entry (Prio : 10; PreemptionPrio : 10) used to initialize USB_OTG HAL PCD driver and start the device.
   - nx_server_thread_entry (Prio :10; PreemptionPrio :10) used to assign a dynamic IP address, open the SD card driver as a FileX media and start the web HTTP server.
   Fetching a dynamic IP address to the STM32H735G-DK board is a step blocking until an IP address is obtained.
   Once the server is started, the user's browser can load web pages as index.html and STM32H7xxLED.html.

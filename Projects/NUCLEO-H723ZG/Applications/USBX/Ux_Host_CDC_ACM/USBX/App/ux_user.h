@@ -486,7 +486,7 @@
 /* #define UX_HOST_CLASS_HID_REPORT_TRANSFER_TIMEOUT        10000 */
 
 /* Defined, host audio UAC 2.0 is supported.  */
-/* #define UX_HOST_CLASS_AUDIO_2_SUPPORT  */
+ #define UX_HOST_CLASS_AUDIO_2_SUPPORT
 
 /* Defined, host audio optional feedback endpoint is supported.  */
 /* #define UX_HOST_CLASS_AUDIO_FEEDBACK_SUPPORT  */

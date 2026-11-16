@@ -284,6 +284,7 @@ INT lx_stm32_ospi_write(UINT instance, ULONG *address, ULONG *buffer, ULONG word
   uint32_t data_buffer;
 
   /* USER CODE BEGIN PRE_OSPI_WRITE */
+
   /* USER CODE END PRE_OSPI_WRITE */
 
   /* Calculation of the size between the write address and the end of the page */
@@ -347,6 +348,7 @@ INT lx_stm32_ospi_write(UINT instance, ULONG *address, ULONG *buffer, ULONG word
     {
       return 1;
     }
+
     /* Check success of the transmission of the data */
     if(tx_semaphore_get(&ospi_tx_semaphore, HAL_OSPI_TIMEOUT_DEFAULT_VALUE) != TX_SUCCESS)
     {

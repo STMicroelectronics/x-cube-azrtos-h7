@@ -36,7 +36,7 @@ The **AppUDPThread**, once started:
 ####  <b>Expected success behavior</b>
 
  + The board IP address is printed on the HyperTerminal
- + The response messages sent by the server are printed on the HyerTerminal
+ + The response messages sent by the server are printed on the HyperTerminal
  + If the [echotool](https://github.com/PavelBansky/EchoTool/releases/tag/v1.5.0.0) utility is used, messages similar to the shown below can be seen on the console:
 
 ```

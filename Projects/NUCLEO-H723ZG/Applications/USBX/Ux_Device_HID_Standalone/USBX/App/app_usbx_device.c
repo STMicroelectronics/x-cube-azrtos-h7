@@ -70,7 +70,6 @@ extern uint8_t User_Button_State;
   */
 UINT MX_USBX_Device_Init(VOID)
 {
-
   UINT ret = UX_SUCCESS;
 
   /* USER CODE BEGIN MX_USBX_Device_Init0 */
@@ -193,7 +192,7 @@ return ret;
 
 /**
   * @brief MX_USBX_Device_Stack_DeInit
-  *        Unitialization of USB Device.
+  *        Uninitialization of USB Device.
   * uninitialize the device stack, unregister of device class stack
   * unregister of the usb device controller
   * @param  None

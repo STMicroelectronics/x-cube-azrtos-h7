@@ -193,9 +193,9 @@ UINT MX_USBX_Host_Stack_Init(void)
   if (ux_host_stack_class_register(_ux_system_host_class_hid_name,
                                    ux_host_class_hid_entry) != UX_SUCCESS)
   {
-    /* USER CODE BEGIN USBX_HSOT_HID_REGISTER_ERROR */
+    /* USER CODE BEGIN USBX_HOST_HID_REGISTER_ERROR */
     return UX_ERROR;
-    /* USER CODE END USBX_HSOT_HID_REGISTER_ERROR */
+    /* USER CODE END USBX_HOST_HID_REGISTER_ERROR */
   }
 
   /* Initialize the host hid mouse client */
@@ -290,7 +290,7 @@ UINT MX_USBX_Host_Stack_DeInit(void)
   */
 static VOID app_ux_host_thread_entry(ULONG thread_input)
 {
-  /* USER CODE BEGIN app_ux_host_thread_entry */
+  /* USER CODE BEGIN app_ux_host_thread_entry 0*/
 
   /* Initialize the LL driver */
   MX_USB_OTG_HS_HCD_Init();
@@ -298,13 +298,16 @@ static VOID app_ux_host_thread_entry(ULONG thread_input)
   /* Drive vbus */
   USBH_DriverVBUS(USB_VBUS_TRUE);
 
+  /* USER CODE END app_ux_host_thread_entry 0*/
+
   /* Initialize the Stack Host USB*/
   if (MX_USBX_Host_Stack_Init() != UX_SUCCESS)
   {
-    /* USER CODE BEGIN MAIN_INITIALIZE_STACK_ERROR */
-    Error_Handler();
-    /* USER CODE END MAIN_INITIALIZE_STACK_ERROR */
+   /* USER CODE BEGIN MAIN_INITIALIZE_HOST_STACK_ERROR */
+   Error_Handler();
+   /* USER CODE END MAIN_INITIALIZE_HOST_STACK_ERROR */
   }
+  /* USER CODE BEGIN app_ux_host_thread_entry 1*/
 
   /* Enable USB Global Interrupt */
   HAL_HCD_Start(&hhcd_USB_OTG_HS);
@@ -318,7 +321,7 @@ static VOID app_ux_host_thread_entry(ULONG thread_input)
   USBH_UsrLog("Starting Application");
   USBH_UsrLog("Connect your HID or MSC Device");
 
-  /* USER CODE END app_ux_host_thread_entry */
+  /* USER CODE END app_ux_host_thread_entry 1*/
 }
 
 /**
@@ -588,6 +591,7 @@ VOID ux_host_error_callback(UINT system_level, UINT system_context, UINT error_c
 }
 
 /* USER CODE BEGIN 2 */
+
 /**
 * @brief  Drive VBUS.
 * @param  state : VBUS state

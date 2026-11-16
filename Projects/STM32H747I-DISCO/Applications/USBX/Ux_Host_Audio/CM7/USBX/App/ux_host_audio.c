@@ -85,7 +85,7 @@ VOID audio_playback_thread_entry(ULONG thread_input)
   WAV_InfoTypedef WavPlayInfo;
   static UINT double_buffer_index;
   UCHAR audio_play_feature_unit_id;
-  UCHAR audio_frame_length;
+  ULONG audio_frame_length;
   ULONG audio_requested_length;
   ULONG audio_data_offset;
   ULONG audio_buffer_size;
@@ -100,6 +100,22 @@ VOID audio_playback_thread_entry(ULONG thread_input)
   UX_SEMAPHORE host_audio_transfer_request1_semaphore;
   UX_SEMAPHORE host_audio_transfer_request2_semaphore;
   UX_PARAMETER_NOT_USED(thread_input);
+
+  ux_utility_memory_set(&transfer_request1, 0, sizeof(UX_HOST_CLASS_AUDIO_TRANSFER_REQUEST));
+  ux_utility_memory_set(&transfer_request2, 0, sizeof(UX_HOST_CLASS_AUDIO_TRANSFER_REQUEST));
+
+  if (tx_semaphore_create(&transfer_request1.ux_host_class_audio_transfer_request.ux_transfer_request_semaphore,
+                          "host audio transfer request1 semaphore", 0) != TX_SUCCESS)
+  {
+    Error_Handler();
+  }
+
+  if (tx_semaphore_create(&transfer_request2.ux_host_class_audio_transfer_request.ux_transfer_request_semaphore,
+                          "host audio transfer request2 semaphore", 0) != TX_SUCCESS)
+  {
+    tx_semaphore_delete(&transfer_request1.ux_host_class_audio_transfer_request.ux_transfer_request_semaphore);
+    Error_Handler();
+  }
 
   while(1)
   {
@@ -183,7 +199,7 @@ VOID audio_playback_thread_entry(ULONG thread_input)
 
         case AUDIO_DEMO_PLAYBACK_START:
 
-          /* Get audio Wav file information from header  */
+          /* Get audio WAV file information from header */
           AUDIO_GetFileInfo(file_index, &FileList, &WavPlayInfo);
 
           /* Print wav name */
@@ -197,7 +213,7 @@ VOID audio_playback_thread_entry(ULONG thread_input)
 
           /* Print wav duration */
           duration = WavPlayInfo.FileSize / WavPlayInfo.ByteRate;
-          USBH_UsrLog("File Size : %lu MB [%02lu:%02lu]", WavPlayInfo.FileSize / 1024, duration / 60, duration % 60);
+          USBH_UsrLog("File Size : %lu KB [%02lu:%02lu]", WavPlayInfo.FileSize / 1024, duration / 60, duration % 60);
 
           /* Get audio frame length */
           if (ux_host_class_audio_speed_get(audio_playback) == UX_HIGH_SPEED_DEVICE)
@@ -213,12 +229,22 @@ VOID audio_playback_thread_entry(ULONG thread_input)
           audio_buffer_size = audio_frame_length * 8U;
 
           /* Allocate local buffer */
-          local_frame_buffer1 = ux_utility_memory_allocate(UX_SAFE_ALIGN, UX_CACHE_SAFE_MEMORY, audio_buffer_size);
-          local_frame_buffer2 = ux_utility_memory_allocate(UX_SAFE_ALIGN, UX_CACHE_SAFE_MEMORY, audio_buffer_size);
+          if ((local_frame_buffer1 = ux_utility_memory_allocate(UX_SAFE_ALIGN, UX_CACHE_SAFE_MEMORY,
+                                                                audio_buffer_size)) == UX_NULL)
+          {
+            Error_Handler();
+          }
+
+          if ((local_frame_buffer2 = ux_utility_memory_allocate(UX_SAFE_ALIGN, UX_CACHE_SAFE_MEMORY,
+                                                                audio_buffer_size)) == UX_NULL)
+          {
+            ux_utility_memory_free(local_frame_buffer1);
+            Error_Handler();
+          }
 
           /* Reset local buffer memory */
           ux_utility_memory_set(local_frame_buffer1, 0, audio_buffer_size);
-          ux_utility_memory_set(local_frame_buffer1, 0, audio_buffer_size);
+          ux_utility_memory_set(local_frame_buffer2, 0, audio_buffer_size);
 
           audio_data_offset = 0U;
 
@@ -264,7 +290,7 @@ VOID audio_playback_thread_entry(ULONG thread_input)
             break;
           }
 
-          /* Prepare the 2 audio transfer_requests */
+          /* Prepare the 2 audio transfer requests */
           transfer_request1.ux_host_class_audio_transfer_request_completion_function = playback_transfer_request_completion;
           transfer_request2.ux_host_class_audio_transfer_request_completion_function = playback_transfer_request_completion;
           transfer_request1.ux_host_class_audio_transfer_request_class_instance = audio_playback;
@@ -299,9 +325,21 @@ VOID audio_playback_thread_entry(ULONG thread_input)
           transfer_request2.ux_host_class_audio_transfer_request_data_pointer = local_frame_buffer2;
           transfer_request2.ux_host_class_audio_transfer_request_requested_length = audio_requested_length;
 
-          /* Send the first 4 transfer_requests */
-          status = ux_host_class_audio_write(audio_playback, &transfer_request1);
-          status = ux_host_class_audio_write(audio_playback, &transfer_request2);
+          /* Remove completion signals left by an aborted playback session. */
+          while (tx_semaphore_get(&data_send_semaphore, TX_NO_WAIT) == TX_SUCCESS)
+          {
+          }
+
+          /* Send the first 2 transfer requests */
+          if (ux_host_class_audio_write(audio_playback, &transfer_request1) != UX_SUCCESS)
+          {
+            Error_Handler();
+          }
+
+          if (ux_host_class_audio_write(audio_playback, &transfer_request2) != UX_SUCCESS)
+          {
+            Error_Handler();
+          }
 
           /* Update audio demo state machine */
           audio_demo_playback_prev_state = AUDIO_DEMO_PLAYBACK_PLAY;
@@ -314,6 +352,17 @@ VOID audio_playback_thread_entry(ULONG thread_input)
             /* Wait for the transfer to be completed */
             status = tx_semaphore_get(&data_send_semaphore, TX_WAIT_FOREVER);
 
+            if (audio_playback == UX_NULL)
+            {
+              AUDIO_EndOfWAVFile();
+              ux_utility_memory_free(local_frame_buffer1);
+              ux_utility_memory_free(local_frame_buffer2);
+
+              audio_demo_playback_state = AUDIO_DEMO_PLAYBACK_IDLE;
+              audio_demo_playback_prev_state = AUDIO_DEMO_PLAYBACK_IDLE;
+
+              break;
+            }
             if (double_buffer_index == 0)
             {
               actual_frame_buffer = local_frame_buffer1;
@@ -349,10 +398,6 @@ VOID audio_playback_thread_entry(ULONG thread_input)
               ux_utility_memory_free(local_frame_buffer2);
 
               ux_utility_memory_set(&audio_play_sampling, 0, sizeof(UX_HOST_CLASS_AUDIO_SAMPLING));
-              ux_utility_memory_set(&transfer_request1, 0, sizeof(UX_HOST_CLASS_AUDIO_TRANSFER_REQUEST));
-              ux_utility_memory_set(&transfer_request2, 0, sizeof(UX_HOST_CLASS_AUDIO_TRANSFER_REQUEST));
-              ux_utility_memory_set(actual_transfer_request, 0, sizeof(UX_HOST_CLASS_AUDIO_TRANSFER_REQUEST));
-              ux_utility_memory_set(previous_transfer_request, 0, sizeof(UX_HOST_CLASS_AUDIO_TRANSFER_REQUEST));
 
               audio_frame_length = 0U;
               audio_buffer_size = 0U;
@@ -386,7 +431,7 @@ VOID audio_playback_thread_entry(ULONG thread_input)
           /* Increment file index */
           file_index ++;
 
-          /* Check if there is an other wav file in SD to play */
+          /* Check if there is another WAV file on the SD card to play */
           if (file_index >= FileList.ptr)
           {
             USBH_UsrLog("\nNo Wav file to play.\n");
@@ -394,9 +439,11 @@ VOID audio_playback_thread_entry(ULONG thread_input)
             /* Update audio demo state machine */
             audio_demo_playback_state = AUDIO_DEMO_PLAYBACK_WAIT;
           }
-
-          /* Update audio demo state machine */
-          audio_demo_playback_state = AUDIO_DEMO_PLAYBACK_START;
+          else
+          {
+            /* Update audio demo state machine */
+            audio_demo_playback_state = AUDIO_DEMO_PLAYBACK_START;
+          }
 
           break;
 
@@ -419,7 +466,7 @@ VOID audio_playback_thread_entry(ULONG thread_input)
 
 /**
   * @brief  playback_transfer_request_completion
-  *         This function receives a completion call back on a isoch transfer request.
+  *         This function receives a completion callback for an isochronous transfer request.
   * @param  transfer_request: Pointer to transfer request
   * @retval none
   */

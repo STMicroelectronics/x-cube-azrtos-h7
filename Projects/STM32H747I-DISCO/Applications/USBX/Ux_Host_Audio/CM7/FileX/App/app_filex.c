@@ -162,10 +162,11 @@ void fx_app_thread_entry(ULONG thread_input)
 VOID SD_StorageParse(FileListTypeDef *file_list)
 {
   UINT file_exist;
+  UINT first_entry = 1U;
   CHAR object_name[64];
   ULONG object_size;
 
-  file_list->ptr = 0;
+  _fx_utility_memory_set((UCHAR *)file_list, 0, sizeof(FileListTypeDef));
 
   USBH_UsrLog("audio file(s) [ROOT]:\n");
 
@@ -174,9 +175,18 @@ VOID SD_StorageParse(FileListTypeDef *file_list)
     /* Reset object name */
     _fx_utility_memory_set((UCHAR*)object_name, 0, 64);
 
-    /* Retrieve the next entry in the default directory */
-    file_exist = fx_directory_next_full_entry_find(&sdio_disk, object_name, FX_NULL, &object_size, FX_NULL,
-                                                   FX_NULL, FX_NULL, FX_NULL, FX_NULL, FX_NULL);
+    /* Retrieve an entry in the default directory */
+    if (first_entry != 0U)
+    {
+      file_exist = fx_directory_first_full_entry_find(&sdio_disk, object_name, FX_NULL, &object_size, FX_NULL,
+                                                      FX_NULL, FX_NULL, FX_NULL, FX_NULL, FX_NULL);
+      first_entry = 0U;
+    }
+    else
+    {
+      file_exist = fx_directory_next_full_entry_find(&sdio_disk, object_name, FX_NULL, &object_size, FX_NULL,
+                                                     FX_NULL, FX_NULL, FX_NULL, FX_NULL, FX_NULL);
+    }
 
     if (file_exist != FX_SUCCESS)
     {
@@ -257,7 +267,7 @@ VOID AUDIO_ReadFromWAVFile(UCHAR *destination, ULONG read_size, ULONG *requested
     actual = read_size;
   }
 
-  /* check if audio wav have 2 channels */
+  /* Check whether the audio WAV file has 2 channels */
   if (info->NbrChannels == 2U)
   {
     fx_file_seek(&fx_play_file, *offset);

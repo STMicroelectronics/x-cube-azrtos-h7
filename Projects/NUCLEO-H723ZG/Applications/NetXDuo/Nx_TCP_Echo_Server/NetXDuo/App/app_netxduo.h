@@ -73,7 +73,7 @@ extern "C" {
                                                 (addr >> 24) & 0xff, \
                                                 (addr >> 16) & 0xff, \
                                                 (addr >> 8) & 0xff,  \
-                                                (addr & 0xff), port, data); \
+                                                (addr & 0xff), (UINT) port, data); \
                                            } while(0)
 
 /* USER CODE END EM */

@@ -189,7 +189,7 @@ RTOS, Network, ThreadX, NetXDuo, Iperf, UART
 
 ### <b>How to use it ?</b>
 
-To run the application, follow these steps :
+In order to make the program work, you must do the following :
 
  - Open your preferred toolchain
  - Rebuild all files and load your image into target memory

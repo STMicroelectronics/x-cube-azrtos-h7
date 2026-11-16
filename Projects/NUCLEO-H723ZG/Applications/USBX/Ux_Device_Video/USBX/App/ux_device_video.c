@@ -156,7 +156,7 @@ VOID USBD_VIDEO_Deactivate(VOID *video_instance)
 /**
   * @brief  USBD_VIDEO_StreamChange
   *         This function is invoked to inform application that the
-  *         alternate setting are changed.
+  *         alternate setting has changed.
   * @param  video_stream: Pointer to video class stream instance.
   * @param  alternate_setting: interface alternate setting.
   * @retval none

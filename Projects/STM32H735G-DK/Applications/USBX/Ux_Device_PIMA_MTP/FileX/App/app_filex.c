@@ -20,7 +20,7 @@
 /* USER CODE END Header */
 
 /* USER CODE BEGIN 1 */
-
+#include "sdmmc.h"
 /* USER CODE END 1 */
 
 /* Includes ------------------------------------------------------------------*/
@@ -203,6 +203,17 @@ UINT SD_MediaClose(VOID)
 UINT SD_MediaFormat(VOID)
 {
   UINT sd_status;
+  UINT sectors_per_cluster;
+
+  if ((HAL_SD_GetCardInfo(&hsd1, &pCardInfo) != HAL_OK) ||
+      (pCardInfo.LogBlockNbr == 0U) ||
+      (pCardInfo.LogBlockSize != FX_STM32_SD_DEFAULT_SECTOR_SIZE))
+  {
+    return FX_IO_ERROR;
+  }
+
+  /* Keep 4 KiB clusters through 8 GiB; use 32 KiB above that to reduce FAT writes. */
+  sectors_per_cluster = (pCardInfo.LogBlockNbr > 16777216UL) ? 64U : 8U;
 
   /* Format the SD memory as FAT */
   sd_status =  fx_media_format(&sdio_disk,                          // SD_Disk pointer
@@ -214,9 +225,9 @@ UINT SD_MediaFormat(VOID)
                                FX_SD_NUMBER_OF_FATS,                // Number of FATs
                                32,                                  // Directory Entries
                                FX_SD_HIDDEN_SECTORS,                // Hidden sectors
-                               pCardInfo.BlockNbr,                  // Total sectors
+                               pCardInfo.LogBlockNbr,               // Total sectors
                                FX_STM32_SD_DEFAULT_SECTOR_SIZE,     // Sector size
-                               8,                                   // Sectors per cluster
+                               sectors_per_cluster,                 // Sectors per cluster
                                1,                                   // Heads
                                1);                                  // Sectors per track
 

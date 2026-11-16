@@ -7,7 +7,7 @@
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2022 STMicroelectronics.
+  * Copyright (c) 2021 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -24,6 +24,7 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "app_usbx.h"
+#include "main.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -50,7 +51,7 @@
 static ULONG video_interface_number;
 static ULONG video_configuration_number;
 static UX_DEVICE_CLASS_VIDEO_PARAMETER video_parameter;
-static UX_DEVICE_CLASS_VIDEO_STREAM_PARAMETER video_stream_parameter[USBD_VIDEO_STREAM_NMNBER];
+static UX_DEVICE_CLASS_VIDEO_STREAM_PARAMETER video_stream_parameter[USBD_VIDEO_STREAM_NUMBER];
 static TX_THREAD ux_device_app_thread;
 extern PCD_HandleTypeDef hpcd_USB_OTG_HS;
 
@@ -177,7 +178,7 @@ UINT MX_USBX_Device_Stack_Init(void)
     = ux_device_class_video_write_thread_entry;
 
   /* Set the parameters for Video device */
-  video_parameter.ux_device_class_video_parameter_streams_nb  = USBD_VIDEO_STREAM_NMNBER;
+  video_parameter.ux_device_class_video_parameter_streams_nb  = USBD_VIDEO_STREAM_NUMBER;
   video_parameter.ux_device_class_video_parameter_streams     = video_stream_parameter;
 
   video_parameter.ux_device_class_video_parameter_callbacks.ux_slave_class_video_instance_activate
@@ -221,7 +222,7 @@ return ret;
 
 /**
   * @brief MX_USBX_Device_Stack_DeInit
-  *        Unitialization of USB Device.
+  *        Uninitialization of USB Device.
   * uninitialize the device stack, unregister of device class stack
   * unregister of the usb device controller
   * @param  None
@@ -265,23 +266,26 @@ UINT MX_USBX_Device_Stack_DeInit(void)
   */
 static VOID app_ux_device_thread_entry(ULONG thread_input)
 {
-  /* USER CODE BEGIN app_ux_device_thread_entry */
-
+  /* USER CODE BEGIN app_ux_device_thread_entry 0*/
 
   /* USB_OTG_HS init function */
   MX_USB_OTG_HS_PCD_Init();
 
+  /* USER CODE END app_ux_device_thread_entry 0*/
+
+  /* Initialize the Stack Device USB*/
   if (MX_USBX_Device_Stack_Init() != UX_SUCCESS)
   {
-    /* USER CODE BEGIN MAIN_INITIALIZE_STACK_ERROR */
-    Error_Handler();
-    /* USER CODE END MAIN_INITIALIZE_STACK_ERROR */
+   /* USER CODE BEGIN MAIN_INITIALIZE_DEVICE_STACK_ERROR */
+   Error_Handler();
+   /* USER CODE END MAIN_INITIALIZE_DEVICE_STACK_ERROR */
   }
+  /* USER CODE BEGIN app_ux_device_thread_entry 1*/
 
   /* Start the USB device */
   HAL_PCD_Start(&hpcd_USB_OTG_HS);
 
-  /* USER CODE END app_ux_device_thread_entry */
+  /* USER CODE END app_ux_device_thread_entry 1*/
 }
 
 /* USER CODE BEGIN 2 */

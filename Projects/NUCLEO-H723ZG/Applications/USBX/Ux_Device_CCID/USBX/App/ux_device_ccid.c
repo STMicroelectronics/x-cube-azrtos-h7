@@ -795,6 +795,13 @@ VOID usbx_ccid_thread_entry(ULONG thread_input)
 
   while (1)
   {
+    /* Detect USB reconnect: ccid transitioned from NULL to non-NULL.
+       Reset card_inserted so the insert notification is re-sent to the host. */
+    if (ccid == UX_NULL)
+    {
+      card_inserted = 0;
+    }
+
     /* Check if the device state already configured
     and simulate card insertion and removal */
     if ((device->ux_slave_device_state == UX_DEVICE_CONFIGURED) && (ccid != UX_NULL) &&

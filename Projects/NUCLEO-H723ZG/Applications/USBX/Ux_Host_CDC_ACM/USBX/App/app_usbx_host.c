@@ -243,7 +243,7 @@ UINT MX_USBX_Host_Stack_DeInit(void)
   */
 static VOID app_ux_host_thread_entry(ULONG thread_input)
 {
-  /* USER CODE BEGIN app_ux_host_thread_entry */
+  /* USER CODE BEGIN app_ux_host_thread_entry 0*/
 
   /* Initialize the LL driver */
   MX_USB_OTG_HS_HCD_Init();
@@ -251,13 +251,16 @@ static VOID app_ux_host_thread_entry(ULONG thread_input)
   /* Drive vbus */
   USBH_DriverVBUS(USB_VBUS_TRUE);
 
+  /* USER CODE END app_ux_host_thread_entry 0*/
+
   /* Initialize the Stack Host USB*/
   if (MX_USBX_Host_Stack_Init() != UX_SUCCESS)
   {
-    /* USER CODE BEGIN MAIN_INITIALIZE_STACK_ERROR */
-    Error_Handler();
-    /* USER CODE END MAIN_INITIALIZE_STACK_ERROR */
+   /* USER CODE BEGIN MAIN_INITIALIZE_HOST_STACK_ERROR */
+   Error_Handler();
+   /* USER CODE END MAIN_INITIALIZE_HOST_STACK_ERROR */
   }
+  /* USER CODE BEGIN app_ux_host_thread_entry 1*/
 
   /* Enable USB Global Interrupt */
   HAL_HCD_Start(&hhcd_USB_OTG_HS);
@@ -270,7 +273,7 @@ static VOID app_ux_host_thread_entry(ULONG thread_input)
   USBH_UsrLog("Starting CDC Application");
   USBH_UsrLog("Connect your CDC Device");
 
-  /* USER CODE END app_ux_host_thread_entry */
+  /* USER CODE END app_ux_host_thread_entry 1*/
 }
 
 /**

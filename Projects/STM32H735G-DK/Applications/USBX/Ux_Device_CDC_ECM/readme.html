@@ -40,7 +40,7 @@ USBx class (CDC_ECM) also the FileX and the NetXDuo system are
 initialized, the NX_IP instance and the web HTTP server are created and
 configured, then the application creates two main threads</p>
 <ul>
-<li>usbx_app_thread_entry (Prio : 10; PreemptionPrio : 10) used to
+<li>app_ux_device_thread_entry (Prio : 10; PreemptionPrio : 10) used to
 initialize USB_OTG HAL PCD driver and start the device.</li>
 <li>nx_server_thread_entry (Prio :10; PreemptionPrio :10) used to assign
 a dynamic IP address, open the SD card driver as a FileX media and start

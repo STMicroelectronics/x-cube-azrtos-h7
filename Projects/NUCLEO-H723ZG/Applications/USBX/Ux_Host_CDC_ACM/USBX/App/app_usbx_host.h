@@ -71,6 +71,7 @@ UINT MX_USBX_Host_Stack_Init(void);
 UINT MX_USBX_Host_Stack_DeInit(void);
 
 /* USER CODE BEGIN EFP */
+
 void USBH_DriverVBUS(uint8_t state);
 /* USER CODE END EFP */
 

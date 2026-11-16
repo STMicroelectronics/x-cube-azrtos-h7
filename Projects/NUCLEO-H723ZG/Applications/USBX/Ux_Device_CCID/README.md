@@ -42,12 +42,23 @@ follow next steps:
 - Enter the following commands one by one in the command APDU area and check the response.
 
 APDU Supported:
-- ENABLE CHV1:  A0 28 00 01 08 CHV1 value       - success Message 90 00 is displayed.
+- ENABLE CHV1:  `A0 28 00 01 08 31 32 33 34 35 36 37 38` - success Message 90 00 is displayed.
 - SELECT:       A0 A4 00 00 02 File ID          - success Message 90 00 is displayed.
-- VERIFY:       A0 20 00 xx 08 CHV Value        - success Message 90 00 is displayed.
-- CHANGE:       A0 24 00 xx 10 Old CHV, New CHV - success Message 90 00 is displayed.
+- VERIFY:       `A0 20 00 01 08 31 32 33 34 35 36 37 38` - success Message 90 00 is displayed.
+- CHANGE:       `A0 24 00 01 10 31 32 33 34 35 36 37 38 38 37 36 35 34 33 32 31` - success Message 90 00 is displayed.
+- VERIFY new CHV: `A0 20 00 01 08 38 37 36 35 34 33 32 31` - success Message 90 00 is displayed.
 - GET RESPONSE: A0 C0 00 00                     - success Message 90 00 is displayed and the written data is displayed
 - READ BINARY:  A0 B0 xx xx                     - success Message 90 00 is displayed and the read data is displayed.
+
+CHV is the example password. Run ENABLE, VERIFY, CHANGE, then VERIFY new CHV.
+These commands set the password to `12345678`, check it, change it to `87654321`,
+then check the new password. Copy the full hexadecimal command into the tool.
+For example, `31 32 33 34 35 36 37 38` represents the text `12345678`.
+
+- Each CHV is 8 bytes. ENABLE and VERIFY need 13 bytes total; CHANGE needs 21 bytes (including both passwords).
+- Missing CHV data returns `67 00` (wrong length).
+- Do not reset the board or send ENABLE again between CHANGE and VERIFY new CHV.
+- The password is stored in RAM and is cleared when the firmware restarts.
 
 For warning processing, execution error or the unsupported command: message 69 99 - 63 C0 - 88 88 is displayed.
 

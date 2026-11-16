@@ -38,7 +38,7 @@ Host PC shows that USB device does not operate as designed (HID device enumerati
 
 #### <b>Assumptions if any</b>
 
-User is familiar with USB 2.0 "Universal Serial BUS" specification and HID class specification.
+User is familiar with USB 20 "Universal Serial BUS" specification and HID class specification.
 
 #### <b>Known limitations</b>
 

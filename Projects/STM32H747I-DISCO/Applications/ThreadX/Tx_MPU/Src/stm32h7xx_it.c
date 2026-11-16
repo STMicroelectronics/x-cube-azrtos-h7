@@ -1,6 +1,6 @@
 /**
   ******************************************************************************
-  * @file    MMC/MMC_ReadWrite_DMA/CM7/Src/stm32h7xx_it.c
+  * @file    ThreadX/Tx_MPU/Src/stm32h7xx_it.c
   * @author  MCD Application Team
   * @brief   Main Interrupt Service Routines for Cortex-M7.
   ******************************************************************************
@@ -132,11 +132,3 @@ void TIM6_DAC_IRQHandler(void)
 /* USER CODE BEGIN 1 */
 
 /* USER CODE END 1 */
-
-/**
-  * @}
-  */
-
-/**
-  * @}
-  */
